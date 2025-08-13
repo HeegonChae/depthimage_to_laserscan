@@ -20,7 +20,7 @@ find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
 
 add_library(DepthImageToLaserScan
-  src/DepthImageToLaserScan.cpp
+  src/processor.cpp
 )
 target_link_libraries(DepthImageToLaserScan PUBLIC
   image_geometry::image_geometry
@@ -35,7 +35,7 @@ target_include_directories(DepthImageToLaserScan PUBLIC
 )
 
 add_library(DepthImageToLaserScanROS
-  src/DepthImageToLaserScanROS.cpp
+  src/ros_communicator.cpp
 )
 target_link_libraries(DepthImageToLaserScanROS PUBLIC
   rclcpp::rclcpp)
@@ -50,7 +50,7 @@ rclcpp_components_register_nodes(DepthImageToLaserScanROS
   "depthimage_to_laserscan::DepthImageToLaserScanROS")
 
 add_executable(depthimage_to_laserscan_node
-  src/depthimage_to_laserscan.cpp
+  src/main.cpp
 )
 target_link_libraries(depthimage_to_laserscan_node
   DepthImageToLaserScan
